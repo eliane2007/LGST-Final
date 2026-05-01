@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NIST CSF 2.0 Governance Readiness Assessment</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">Prototype · NIST CSF 2.0</div>
+    <h1>Governance Readiness Assessment</h1>
+    <p class="subtitle">
+      Benchmark your organization against the <strong>Govern (GV)</strong> function
+      of the NIST Cybersecurity Framework 2.0. Score each control on a
+      four-tier maturity scale, then receive a gap analysis and tailored
+      next steps.
+    </p>
+  </div>
+</header>
+
+<main>
+  <!-- STEP 1: ORG PROFILE -->
+  <section id="profile" class="card">
+    <h2><span class="step">1</span>Organization Profile</h2>
+    <p class="helper">Used to contextualize recommendations. Nothing is transmitted — this runs entirely in your browser.</p>
+    <div class="grid-2">
+      <label>
+        Organization name
+        <input type="text" id="orgName" placeholder="e.g., Acme Health Systems" />
+      </label>
+      <label>
+        Sector
+        <select id="orgSector">
+          <option value="generic">General / Other</option>
+          <option value="healthcare">Healthcare</option>
+          <option value="financial">Financial Services</option>
+          <option value="public">Public Sector</option>
+          <option value="critical">Critical Infrastructure</option>
+          <option value="tech">Technology / SaaS</option>
+        </select>
+      </label>
+      <label>
+        Size (employees)
+        <select id="orgSize">
+          <option value="small">Small (&lt; 100)</option>
+          <option value="mid" selected>Mid-market (100–1,000)</option>
+          <option value="large">Large (1,000–10,000)</option>
+          <option value="enterprise">Enterprise (10,000+)</option>
+        </select>
+      </label>
+      <label>
+        Current program stage
+        <select id="orgStage">
+          <option value="forming">Forming — no formal program yet</option>
+          <option value="building" selected>Building — program exists, gaps remain</option>
+          <option value="mature">Mature — program is established</option>
+          <option value="optimizing">Optimizing — measured and improving</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- STEP 2: ASSESSMENT -->
+  <section id="assessment" class="card">
+    <h2><span class="step">2</span>Self-Assessment</h2>
+    <p class="helper">
+      Rate each control on the tier that best describes today's reality — not your aspiration.
+      Scores auto-save locally as you go.
+    </p>
+
+    <div class="legend">
+      <div class="legend-item"><span class="tier tier-0">0</span> Not Performed — no evidence</div>
+      <div class="legend-item"><span class="tier tier-1">1</span> Ad Hoc — informal, inconsistent</div>
+      <div class="legend-item"><span class="tier tier-2">2</span> Repeatable — documented, applied</div>
+      <div class="legend-item"><span class="tier tier-3">3</span> Defined — integrated, risk-aware</div>
+      <div class="legend-item"><span class="tier tier-4">4</span> Managed — measured, adaptive</div>
+    </div>
+
+    <div id="categories"></div>
+
+    <div class="actions">
+      <button id="btnScore" class="primary">Generate Readiness Report</button>
+      <button id="btnReset" class="ghost">Reset Assessment</button>
+      <button id="btnExport" class="ghost">Export JSON</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: REPORT -->
+  <section id="report" class="card hidden">
+    <h2><span class="step">3</span>Readiness Report</h2>
+    <div id="reportHeader"></div>
+    <div class="grid-2">
+      <div id="scoreSummary" class="summary"></div>
+      <div id="tierChart" class="chart"></div>
+    </div>
+    <h3>Category breakdown</h3>
+    <div id="categoryBars"></div>
+    <h3>Top gaps &amp; recommended next steps</h3>
+    <div id="recommendations"></div>
+    <div class="actions">
+      <button id="btnPrint" class="primary">Print / Save as PDF</button>
+      <button id="btnBack" class="ghost">Revise Answers</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Prototype · Maps to NIST CSF 2.0 Govern (GV) function categories.
+    Not a substitute for formal assessment or audit.
+  </p>
+</footer>
+
+<script src="framework.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
